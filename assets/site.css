@@ -588,7 +588,7 @@ body {
   .bm-service-card:hover::after { transform: translateY(-3px) rotate(-2deg); opacity: 1; }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% cover 45%) {
-    .bm-hero-portrait img {
+    .bm-hero-portrait .bm-sample-portrait {
       animation: bm-portrait-shift linear both;
       animation-timeline: view();
       animation-range: cover 30% exit 100%;
@@ -768,4 +768,121 @@ body {
   .bm-header-inner .bm-logo { inline-size: 4.5rem; }
   .bm-header-inner .wp-element-button { --bm-button-gutter: .45rem; font-size: .8125rem; }
   .bm-nav-ready .bm-nav-toggle { --bm-button-gutter: .5rem; }
+}
+
+/* Links rely on colour and keyboard focus for their affordance. */
+.wp-site-blocks a { text-decoration: none; }
+.wp-site-blocks a:not(.wp-element-button):is(:hover, :focus-visible) {
+  color: #956054;
+  text-decoration: none;
+}
+.bm-home p a:not(.wp-element-button) { font-weight: 700; }
+
+.bm-sample-portrait { position: relative; display: block; overflow: hidden; }
+.bm-sample-watermark {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-17deg);
+  padding: .28em .55em;
+  border: 1px solid #fff8;
+  background: #3d111bd9;
+  color: #fff;
+  font: 700 clamp(.95rem, 3.4vw, 2.15rem)/1.2 var(--bm-text);
+  letter-spacing: .09em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.bm-tool-collections { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
+.bm-tool-collections summary { font-weight: 700; }
+.bm-other-services { border-top: 1px solid var(--bm-border); }
+.bm-other-services summary { font-weight: 700; }
+@media (max-width: 43rem) {
+  .bm-tool-collections { grid-template-columns: minmax(0, 1fr); }
+}
+
+.bm-card-reveal.bm-scroll-active {
+  min-block-size: calc(15rem + 37vh);
+}
+.bm-scroll-active .bm-service-grid {
+  position: sticky;
+  top: 25vh;
+}
+.bm-scroll-active .bm-service-card {
+  opacity: var(--bm-card-opacity, 1);
+  transform: translateX(var(--bm-card-x, 0px));
+}
+.bm-scroll-active .bm-service-grid:focus-within .bm-service-card {
+  opacity: 1;
+  transform: none;
+}
+
+.bm-book {
+  display: block;
+  padding: 0;
+  overflow: visible;
+  isolation: auto;
+  transform-style: preserve-3d;
+  --bm-cover-open: -143deg;
+  --bm-leaf-turn: -117deg;
+}
+.bm-book-cover,
+.bm-book-paper,
+.bm-book-leaf {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 3px 3px 0;
+}
+.bm-book-cover {
+  transform-origin: left center;
+  transform: translateZ(4px);
+  transform-style: preserve-3d;
+}
+.bm-book-front,
+.bm-book-cover::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+}
+.bm-book-front {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12% clamp(1rem, 2.3vw, 1.9rem) 10%;
+  background: var(--bm-deep-maroon);
+}
+.bm-book-cover::after {
+  content: "";
+  background: #7b3b43;
+  box-shadow: inset 0 0 0 9px #68313a, inset 0 0 0 10px #b17b76;
+  transform: rotateY(180deg);
+}
+.bm-book-paper,
+.bm-book-leaf {
+  background: repeating-linear-gradient(#fcf5e8 0 13px, #ddcfb6 14px 15px);
+  border: 1px solid #ddcfb6;
+  transform-origin: left center;
+}
+.bm-book-paper { background-color: #fcf5e8; }
+.bm-book-leaf-one { transform: translateZ(1px); }
+.bm-book-leaf-two { transform: translateZ(2px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bm-book-stage.bm-book-play .bm-book-cover { animation: bm-cover-flip 2s ease-in-out; }
+  .bm-book-stage.bm-book-play .bm-book-leaf-one { animation: bm-leaf-flip 2s ease-in-out; }
+  .bm-book-stage.bm-book-play .bm-book-leaf-two { animation: bm-leaf-flip 2s .09s ease-in-out; }
+}
+@keyframes bm-cover-flip {
+  0%, 100% { transform: translateZ(4px) rotateY(0); }
+  34%, 66% { transform: translateZ(4px) rotateY(var(--bm-cover-open)); }
+}
+@keyframes bm-leaf-flip {
+  0%, 25%, 79%, 100% { transform: translateZ(2px) rotateY(0); }
+  51%, 58% { transform: translateZ(2px) rotateY(var(--bm-leaf-turn)); }
+}
+@media (max-width: 39rem) {
+  .bm-book { --bm-cover-open: -96deg; --bm-leaf-turn: -80deg; }
 }
