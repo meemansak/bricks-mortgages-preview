@@ -807,7 +807,7 @@ body {
 }
 .bm-flip-ready .bm-service-card {
   opacity: var(--bm-card-opacity, 1);
-  transform: perspective(880px) rotateY(var(--bm-card-angle, 0deg));
+  transform: perspective(880px) translate3d(var(--bm-card-drift, 0px), 0, 0) rotateY(var(--bm-card-angle, 0deg));
   transform-origin: left center;
   backface-visibility: hidden;
 }
@@ -910,4 +910,23 @@ body {
 }
 .bm-book-back > span:first-child {
   font: 600 clamp(1.25rem, 2.5vw, 1.9rem)/1.1 var(--bm-display);
+}
+
+.bm-book-runway { min-inline-size: 0; }
+.bm-book-runway.bm-touch-book-pinned::after {
+  content: "";
+  display: block;
+  block-size: clamp(15rem, 52vh, 29rem);
+  block-size: clamp(15rem, 52svh, 29rem);
+}
+.bm-touch-book-pinned .bm-book-stage {
+  position: sticky;
+  top: 22vh;
+  top: 22svh;
+}
+@media (max-width: 39rem) {
+  .bm-book-stage .bm-book { inline-size: clamp(10rem, 45vw, 12rem); }
+  .bm-book-front { padding-inline: 1rem; }
+  .bm-book-title { font-size: clamp(1.45rem, 5.5vw, 1.8rem); }
+  .bm-guide { row-gap: 1.25rem; }
 }
